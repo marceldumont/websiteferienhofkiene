@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0aa6c2" />
+  <title>Wohnung C – Kuschelig & ruhig – Ferienhof Kiene</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+
+<a class="skip-link" href="#content">Zum Inhalt springen</a>
+
+<div id="site-header"></div>
+
+<main id="content">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Start</a> <span>→</span> <span>Wohnung C</span>
+    </div>
+    <h1>Wohnung C – Kuschelig & ruhig</h1>
+    <p>Ideal für Paare oder kleine Familien: ruhig, gemütlich, und nach dem Strandtag wunderbar zum Runterkommen.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div class="panel">
+        <h3>Bilder (Platzhalter)</h3>
+        <div class="gallery" style="margin-top:12px">
+          <div class="g span-8"><img src="assets/img/wohnung-3.jpg" alt="Wohnung C – Bild 1" onerror="this.style.display='none'"/></div>
+          <div class="g span-4"><img src="assets/img/wohnung-3b.jpg" alt="Wohnung C – Bild 2" onerror="this.style.display='none'"/></div>
+          <div class="g span-6"><img src="assets/img/wohnung-3c.jpg" alt="Wohnung C – Bild 3" onerror="this.style.display='none'"/></div>
+          <div class="g span-6"><img src="assets/img/wohnung-3d.jpg" alt="Wohnung C – Bild 4" onerror="this.style.display='none'"/></div>
+        </div>
+
+        <div class="feature-grid" style="margin-top:14px">
+          <div class="feature" style="grid-column: span 6">
+            <div class="icon" aria-hidden="true">🛏️</div>
+            <h3>Schlafen</h3>
+            <p>1 Schlafzimmer (Platzhalter)</p>
+          </div>
+          <div class="feature" style="grid-column: span 6">
+            <div class="icon" aria-hidden="true">🍳</div>
+            <h3>Küche</h3>
+            <p>Kompakte, moderne Küche (Platzhalter)</p>
+          </div>
+          <div class="feature" style="grid-column: span 6">
+            <div class="icon" aria-hidden="true">🧺</div>
+            <h3>Komfort</h3>
+            <p>WLAN, TV, gemütliche Sitzecke (Platzhalter)</p>
+          </div>
+          <div class="feature" style="grid-column: span 6">
+            <div class="icon" aria-hidden="true">🌿</div>
+            <h3>Draußen</h3>
+            <p>Terrasse/Balkon (Platzhalter)</p>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <a class="btn" href="#anfrage">Anfragen</a>
+          <a class="btn secondary" href="umgebung.html" style="margin-left:8px">Umgebung entdecken</a>
+        </div>
+      </div>
+
+      <div class="panel" id="kalender">
+        <h3>Kalender (optisch fertig – Backend kann später Daten liefern)</h3>
+        <p style="margin-bottom:12px">
+          Klickbarer Monatskalender: blockierte Zeiträume werden als zusammenhängender Farbblock dargestellt.
+        </p>
+
+        <div id="cal-wohnung-c" aria-label="Kalender Wohnung C"></div>
+        <p style="margin-top:12px; color:var(--muted); font-weight:650">
+          Tipp: Du kannst <code>blockedRanges</code> aus deinem Backend als JSON liefern und per <code>setBlockedRanges()</code> aktualisieren.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/calendar.js"></script>
+<script>
+  // Demo-Blockierungen (Backend ersetzt diese Werte später)
+  // Format: { start: 'YYYY-MM-DD', end: 'YYYY-MM-DD', meta?: {label?: '...'} }
+  const blockedRanges_cal_wohnung_c = [
+  {
+    "start": "2026-04-04",
+    "end": "2026-04-11",
+    "meta": {
+      "label": "belegt"
+    }
+  },
+  {
+    "start": "2026-04-20",
+    "end": "2026-04-20",
+    "meta": {
+      "label": "belegt"
+    }
+  }
+];
+
+  const cal = new CalendarWidget('#cal-wohnung-c', {
+    title: 'Wohnung C – Verfügbarkeit',
+    subtitle: 'Klickbar • ein Monat • verbundene Block-Zeiträume',
+    blockedRanges: blockedRanges_cal_wohnung_c,
+    onDateClick: (info) => {
+      // später z.B. Anfrageformular vorausfüllen
+      console.log('Wohnung C', info);
+    }
+  });
+
+  // Beispiel: später vom Backend neue Daten reindrücken:
+  // cal.setBlockedRanges(newRanges);
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-box">
+        <h4>Ferienhof Kiene</h4>
+        <p>Ferien an der Ostsee – drei liebevoll eingerichtete Ferienwohnungen direkt in Küstennähe.</p>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+          <span class="pill">🌊 Ostseenähe</span>
+          <span class="pill">🚲 Radwege</span>
+          <span class="pill">👨‍👩‍👧‍👦 Familienfreundlich</span>
+        </div>
+      </div>
+
+      <div class="footer-box">
+        <h4>Kontakt</h4>
+        <p style="margin-bottom:10px">Platzhalter – hier kannst du später Adresse, Telefon & E-Mail eintragen.</p>
+        <div class="footer-links">
+          <a href="#anfrage">Anfrage / Buchung</a>
+          <a href="umgebung.html">Tipps für die Umgebung</a>
+          <a href="hofgeschichte.html">Hofgeschichte</a>
+        </div>
+      </div>
+
+      <div class="footer-box">
+        <h4>Rechtliches</h4>
+        <div class="footer-links">
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+        </div>
+        <p style="margin-top:10px; font-size:.9rem">© <span data-year></span> Ferienhof Kiene</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Footer year
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+</script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/includes.js"></script>
+
+<script>
+  (function(){
+    const key = "w3";
+    const a = document.querySelector('[data-nav="'+key+'"]');
+    if(a) a.classList.add('active');
+  })();
+</script>
+
+
+</body>
+</html>
